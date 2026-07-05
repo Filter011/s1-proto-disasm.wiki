@@ -18,17 +18,17 @@ Now that we have those out of the way, it's time to adjust the VRAM locations. Y
 
 The following lines will need adjustments:
 
-`move.l	#make_art_tile(ArtTile_Early_Lives_Icon,0,1)<<16|make_art_tile(ArtTile_Early_Lives_Icon+1,0,1),d2`
+`move.l	#(ArtTile_Early_Lives_Icon|Tile_Prio)<<16|ArtTile_Early_Lives_Icon+1|Tile_Prio,d2`
 
-`move.l	#make_art_tile(ArtTile_Early_Lives_Icon+2,0,1)<<16|make_art_tile(ArtTile_Early_Lives_Icon+3,0,1),d2`
+`move.l	#(ArtTile_Early_Lives_Icon+2|Tile_Prio)<<16|ArtTile_Early_Lives_Icon+3|Tile_Prio,d2`
 
 Now the way that the early lives icons are displayed are unlike the final and what's currently used in this prototype, but for simplicity sake we are going to make these use the same VRAM location as what's already loaded into VRAM.
 
 Replace those lines with the following lines:
 
-`move.l	#make_art_tile(ArtTile_Lives_Counter,0,1)<<16|make_art_tile(ArtTile_Lives_Counter+2,0,1),d2`
+`move.l	#(ArtTile_Lives_Counter|Tile_Prio)<<16|ArtTile_Lives_Counter+2|Tile_Prio,d2`
 
-`move.l	#make_art_tile(ArtTile_Lives_Counter+1,0,1)<<16|make_art_tile(ArtTile_Lives_Counter+3,0,1),d2`
+`move.l	#(ArtTile_Lives_Counter+1|Tile_Prio)<<16|ArtTile_Lives_Counter+3|Tile_Prio,d2`
 
 Now that lives properly display, we still have one last thing left to do, there's still quite a bit of mess on the window plane. This is because the invincibility stars that are loaded into VRAM affect the window plane, so we'll need to stop them from loading in VRAM.
 
